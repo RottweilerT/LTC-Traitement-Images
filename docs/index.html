@@ -7,12 +7,153 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#C8101B">
+<meta name="theme-color" content="#0E0E10">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="description" content="Logiciel Windows qui détoure, redresse et encadre automatiquement les timbres et documents scannés sur fond gris.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-<style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="jetons-ltc.css" data-charte="nouvelle">
+<style data-charte="nouvelle">
+  /* Charte LTC rouge et noir : les noms du site renvoient aux jetons communs (jetons-ltc.css) */
+  :root {
+    --verre: var(--noir);       /* fond de page */
+    --encre: var(--blanc);      /* texte */
+    --accent: var(--rouge);     /* bouton de téléchargement */
+    --lien: var(--rouge-texte); /* liens */
+    --discret: var(--gris);
+    --filet: var(--noir-3);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--verre);
+    color: var(--encre);
+    font-family: var(--f-texte);
+    font-size: var(--t-grand);
+    line-height: 1.55;
+  }
+  a { color: var(--lien); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+  .page { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* En-tête : titre + timbre animé */
+  .tete {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 3rem;
+    align-items: center;
+    padding: 4.5rem 0 3.5rem;
+  }
+  h1 {
+    margin: 0 0 1.25rem;
+    font-family: var(--f-titre);
+    font-size: clamp(2.8rem, 6.5vw, 5rem);
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+  .accroche { font-size: 1.25rem; max-width: 34rem; margin: 0 0 2rem; }
+
+  .telecharger {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--blanc);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--t-grand);
+    min-height: 52px;
+    line-height: 52px;
+    padding: 0 var(--e-5);
+    border-radius: var(--rayon);
+  }
+  .telecharger:hover, .telecharger:active { background: var(--rouge-f); }
+  .version { margin: 0.9rem 0 0; color: var(--discret); font-size: var(--t-texte); font-variant-numeric: tabular-nums; }
+  .suite { margin: 0.6rem 0 0; font-weight: 600; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  section h2 { scroll-margin-top: 1rem; }
+
+  .logo { margin: 0; justify-self: end; width: 100%; max-width: 26rem; }
+  .logo img {
+    display: block; width: 100%; height: auto;
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+  }
+
+  /* Sections */
+  section { border-top: 1px solid var(--filet); padding: 3rem 0; }
+  .tete + section { border-top-color: var(--or); } /* filet or sous l'en-tête */
+  h2 {
+    margin: 0 0 1.5rem;
+    font-family: var(--f-titre);
+    font-size: var(--t-titre-1);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  /* filet or au-dessus des titres de section */
+  h2::before { content: ""; display: block; width: 32px; height: 2px; background: var(--or); margin-bottom: var(--e-3); }
+  .colonnes { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 2rem; }
+  .colonnes h2 { margin: 0; }
+  .texte { max-width: 40rem; }
+  .texte p { margin: 0 0 1rem; }
+
+  ol.etapes { list-style: none; margin: 0; padding: 0; counter-reset: etape; max-width: 40rem; }
+  ol.etapes li {
+    counter-increment: etape;
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0 0 1.4rem;
+  }
+  ol.etapes li::before {
+    content: counter(etape);
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: 1.8rem;
+    line-height: 1.1;
+    color: var(--or);
+  }
+  ol.etapes strong { display: block; }
+  ol.etapes strong.important { display: inline; color: var(--rouge-texte); }
+  ol.etapes .aide { display: block; margin-top: 0.35rem; font-size: 0.92rem; color: var(--discret); }
+  code {
+    font-family: var(--f-chiffres);
+    font-size: 0.88em;
+    background: var(--noir-3);
+    color: var(--blanc);
+    padding: 0.1em 0.4em;
+    border-radius: 6px;
+  }
+
+  ul.fait { margin: 0; padding: 0 0 0 1.1rem; max-width: 40rem; }
+  ul.fait li { margin: 0 0 0.7rem; }
+  ul.fait li::marker { color: var(--or); }
+
+  ul.journal { list-style: none; margin: 0; padding: 0; max-width: 44rem; }
+  ul.journal li {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--filet);
+  }
+  ul.journal time { color: var(--discret); font-variant-numeric: tabular-nums; }
+  .vide { color: var(--discret); }
+
+  footer { border-top: 1px solid var(--filet); padding: 2rem 0 3rem; color: var(--discret); font-size: var(--t-texte); }
+
+  @media (max-width: 760px) {
+    .tete { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 0 2rem; }
+    .logo { justify-self: center; max-width: 14rem; }
+    .telecharger { display: block; text-align: center; }
+    .colonnes { grid-template-columns: 1fr; gap: 1.25rem; }
+    ul.journal li { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+</style>
+<style data-charte="ancienne" media="not all">
   :root {
     --verre: #DCDED9;        /* vitre du scanner, fond de page */
     --gris-scan: #2B2E2C;    /* fond gris des scans */
@@ -145,6 +286,39 @@
     ul.journal li { grid-template-columns: 1fr; gap: 0.1rem; }
   }
 </style>
+<style id="charte-bouton">
+/* Bouton « ancienne / nouvelle charte » : même style dans les deux chartes (il prend la couleur du texte autour) */
+.charte-btn{flex:none;position:relative;width:34px;height:34px;padding:0;margin:0;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;opacity:.5;display:inline-grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.charte-btn:hover,.charte-btn:focus-visible{opacity:1}
+.charte-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.charte-btn::after{content:"";position:absolute;inset:-5px}
+.charte-btn svg{display:block}
+  .charte-site { float: right; margin: 0 0 8px 16px; }
+</style>
+<script>
+/* Charte graphique : la nouvelle (par défaut) ou l'ancienne. Les deux feuilles de style sont dans la page : on active l'une ou l'autre.
+   Le choix est gardé sur cet appareil (localStorage) ; rien n'est enregistré dans la base. */
+(function () {
+  var CLE = "charte-site", COULEUR = { nouvelle: "#0E0E10", ancienne: "#C8101B" }, c = "nouvelle";
+  try { if (localStorage.getItem(CLE) === "ancienne") c = "ancienne"; } catch (e) {}
+  function appliquer() {
+    document.querySelectorAll("style[data-charte],link[data-charte]").forEach(function (s) { s.media = s.getAttribute("data-charte") === c ? "all" : "not all"; });
+    document.documentElement.setAttribute("data-charte", c);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", COULEUR[c]);
+    var b = document.getElementById("charteBtn");
+    if (b) { b.setAttribute("aria-pressed", c === "ancienne" ? "true" : "false"); b.title = c === "ancienne" ? "Revenir à la nouvelle charte graphique" : "Passer à l'ancienne charte graphique"; }
+  }
+  appliquer();
+  document.addEventListener("DOMContentLoaded", appliquer);
+  window.basculerCharte = function () {
+    c = c === "ancienne" ? "nouvelle" : "ancienne";
+    try { localStorage.setItem(CLE, c); } catch (e) {}
+    appliquer();
+    var t = document.getElementById("toast"); /* message bref, dans la zone de notification de l'appli */
+    if (t) { t.textContent = c === "ancienne" ? "Ancienne charte graphique" : "Nouvelle charte graphique"; t.classList.remove("err"); t.hidden = false; clearTimeout(window.basculerCharte.t); window.basculerCharte.t = setTimeout(function () { t.hidden = true; }, 2200); }
+  };
+})();
+</script>
 </head>
 <body>
 <div class="page">
@@ -191,6 +365,7 @@
   </section>
 
   <footer>
+    <button type="button" id="charteBtn" class="charte-btn charte-site" aria-label="Ancienne charte graphique" aria-pressed="false" title="Passer à l'ancienne charte graphique" onclick="basculerCharte()"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
     Le code source est sur <a id="lien-github" href="https://github.com/RottweilerT/LTC-Traitement-Images">GitHub</a>. Le téléchargement contient toujours la version la plus récente.
   </footer>
 </div>
