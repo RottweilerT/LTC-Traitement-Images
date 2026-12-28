@@ -7,21 +7,22 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#C8101B">
+<meta name="theme-color" content="#0E0E10">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="description" content="Logiciel Windows qui détoure, redresse et encadre automatiquement les timbres et documents scannés sur fond gris.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="jetons-ltc.css">
 <style>
+  /* Charte LTC rouge et noir : les noms du site renvoient aux jetons communs (jetons-ltc.css) */
   :root {
-    --verre: #DCDED9;        /* vitre du scanner, fond de page */
-    --gris-scan: #2B2E2C;    /* fond gris des scans */
-    --noir-sortie: #050002;  /* fond et marge des fichiers produits */
-    --papier: #F4F3EE;       /* papier du timbre */
-    --encre: #1A1C1A;        /* texte */
-    --accent: #C8101B;       /* rouge du logo : liens et bouton */
-    --discret: #5B5F5A;
-    --filet: #BFC2BC;
+    --verre: var(--noir);       /* fond de page */
+    --encre: var(--blanc);      /* texte */
+    --accent: var(--rouge);     /* bouton de téléchargement */
+    --lien: var(--rouge-texte); /* liens */
+    --discret: var(--gris);
+    --filet: var(--noir-3);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -29,13 +30,12 @@
     margin: 0;
     background: var(--verre);
     color: var(--encre);
-    font-family: "Archivo", system-ui, sans-serif;
-    font-variation-settings: "wdth" 100;
-    font-size: 1.0625rem;
+    font-family: var(--f-texte);
+    font-size: var(--t-grand);
     line-height: 1.55;
   }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  a { color: var(--lien); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 
   .page { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
 
@@ -49,26 +49,28 @@
   }
   h1 {
     margin: 0 0 1.25rem;
-    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-family: var(--f-titre);
+    font-size: clamp(2.8rem, 6.5vw, 5rem);
     line-height: 0.95;
-    font-weight: 800;
-    font-variation-settings: "wdth" 125;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: 0.005em;
   }
   .accroche { font-size: 1.25rem; max-width: 34rem; margin: 0 0 2rem; }
 
   .telecharger {
     display: inline-block;
     background: var(--accent);
-    color: #fff;
+    color: var(--blanc);
     text-decoration: none;
-    font-weight: 700;
-    font-size: 1.125rem;
-    padding: 0.95rem 1.6rem;
-    border-radius: 4px;
+    font-weight: 600;
+    font-size: var(--t-grand);
+    min-height: 52px;
+    line-height: 52px;
+    padding: 0 var(--e-5);
+    border-radius: var(--rayon);
   }
-  .telecharger:hover { background: #A00C15; }
-  .version { margin: 0.9rem 0 0; color: var(--discret); font-size: 0.95rem; }
+  .telecharger:hover, .telecharger:active { background: var(--rouge-f); }
+  .version { margin: 0.9rem 0 0; color: var(--discret); font-size: var(--t-texte); font-variant-numeric: tabular-nums; }
   .suite { margin: 0.6rem 0 0; font-weight: 600; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -77,18 +79,22 @@
   .logo { margin: 0; justify-self: end; width: 100%; max-width: 26rem; }
   .logo img {
     display: block; width: 100%; height: auto;
-    filter: drop-shadow(0 18px 30px rgba(40, 0, 4, 0.28));
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
   }
 
   /* Sections */
   section { border-top: 1px solid var(--filet); padding: 3rem 0; }
+  .tete + section { border-top-color: var(--or); } /* filet or sous l'en-tête */
   h2 {
     margin: 0 0 1.5rem;
-    font-size: 1.75rem;
-    line-height: 1.15;
-    font-weight: 750;
-    font-variation-settings: "wdth" 112;
+    font-family: var(--f-titre);
+    font-size: var(--t-titre-1);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: 0.01em;
   }
+  /* filet or au-dessus des titres de section */
+  h2::before { content: ""; display: block; width: 32px; height: 2px; background: var(--or); margin-bottom: var(--e-3); }
   .colonnes { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 2rem; }
   .colonnes h2 { margin: 0; }
   .texte { max-width: 40rem; }
@@ -104,25 +110,27 @@
   }
   ol.etapes li::before {
     content: counter(etape);
-    font-weight: 800;
-    font-variation-settings: "wdth" 125;
-    font-size: 1.6rem;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: 1.8rem;
     line-height: 1.1;
-    color: var(--accent);
+    color: var(--or);
   }
   ol.etapes strong { display: block; }
-  ol.etapes strong.important { display: inline; color: var(--accent); }
+  ol.etapes strong.important { display: inline; color: var(--rouge-texte); }
   ol.etapes .aide { display: block; margin-top: 0.35rem; font-size: 0.92rem; color: var(--discret); }
   code {
-    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-    font-size: 0.92em;
-    background: #ECEDEA;
-    padding: 0.08em 0.35em;
-    border-radius: 3px;
+    font-family: var(--f-chiffres);
+    font-size: 0.88em;
+    background: var(--noir-3);
+    color: var(--blanc);
+    padding: 0.1em 0.4em;
+    border-radius: 6px;
   }
 
   ul.fait { margin: 0; padding: 0 0 0 1.1rem; max-width: 40rem; }
   ul.fait li { margin: 0 0 0.7rem; }
+  ul.fait li::marker { color: var(--or); }
 
   ul.journal { list-style: none; margin: 0; padding: 0; max-width: 44rem; }
   ul.journal li {
@@ -135,7 +143,7 @@
   ul.journal time { color: var(--discret); font-variant-numeric: tabular-nums; }
   .vide { color: var(--discret); }
 
-  footer { border-top: 1px solid var(--filet); padding: 2rem 0 3rem; color: var(--discret); font-size: 0.95rem; }
+  footer { border-top: 1px solid var(--filet); padding: 2rem 0 3rem; color: var(--discret); font-size: var(--t-texte); }
 
   @media (max-width: 760px) {
     .tete { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 0 2rem; }
