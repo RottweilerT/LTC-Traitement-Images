@@ -4,6 +4,8 @@ Site de téléchargement : https://rottweilert.github.io/LTC-Traitement-Images/
 (page dans le dossier `docs/`, publiée par GitHub Pages, toujours à jour).
 Sa charte graphique LTC « rouge et noir » vient de `docs/jetons-ltc.css`, identique
 dans LTC-Jumeau-Numerique et LTC-Pointage-Lots : modifier les trois copies ensemble.
+Un petit bouton rond dans le pied de page permet de revenir à l'ancienne présentation (gardée telle quelle dans
+`docs/index.html`) ; le choix est mémorisé sur l'appareil.
 
 ## Nouveauté 1.9.0
 
